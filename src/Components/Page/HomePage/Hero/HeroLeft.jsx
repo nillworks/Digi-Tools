@@ -1,0 +1,40 @@
+import { Play } from 'lucide-react';
+
+const HeroLeft = () => {
+  return (
+    <div className="md:basis-[50%] space-y-4 px-3">
+      {/* Left Context */}
+      <div>
+        {/* Ai Powered Tools */}
+        <div></div>
+
+        {/* Hero Left details */}
+        <div className="space-y-4">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
+            Supercharge Your <br /> Digital Workflow
+          </h1>
+          <p>
+            Access premium AI tools, design assets, templates, and productivity{' '}
+            <br className="hidden lg:block" />
+            software—all in one place. Start creating faster today. Explore
+            Products
+          </p>
+
+          {/* Button 2 */}
+          <div className="flex items-center gap-4">
+            <button className="primaryGradient py-3 px-4 rounded-full text-white text-lg capitalize cursor-pointer font-semibold sm:px-2 lg:px-4">
+              Explore Products
+            </button>
+
+            <button className="flex items-center gap-1 border text-primary border-primary py-3 px-4 rounded-full hover:text-white text-lg capitalize cursor-pointer font-semibold duration-300 hover:bg-primary sm:px-2 lg:px-4">
+              <Play />
+              Watch Demo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default HeroLeft;
