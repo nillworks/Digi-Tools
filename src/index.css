@@ -37,4 +37,10 @@
   .textGradientColorApplyE:hover {
     @apply from-[#9514FA] to-[#4F39F6];
   }
+
+  /* P text Change Custom */
+  .textChange {
+    color: #fff;
+    opacity: 0.9;
+  }
 }
