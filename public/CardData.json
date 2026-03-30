@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "name": "AI Starter Pack",
+    "category": "pricing",
+    "price": 29,
+    "billing": "one-time",
+    "badge": "Basic",
+    "features": ["Unlimited AI generations", "20+ templates", "Basic support"],
+    "buttonText": "Buy Now",
+    "icon": "resume-icon.png"
+  },
+  {
+    "id": 2,
+    "name": "Content Pro Kit",
+    "category": "pricing",
+    "price": 49,
+    "billing": "one-time",
+    "badge": "Popular",
+    "features": ["500+ templates", "SEO optimization", "Priority updates"],
+    "buttonText": "Buy Now",
+    "icon": "resume-icon.png"
+  },
+  {
+    "id": 3,
+    "name": "Ultimate AI Bundle",
+    "category": "pricing",
+    "price": 99,
+    "billing": "one-time",
+    "badge": "Best Value",
+    "features": ["10K+ assets", "Commercial license", "No attribution"],
+    "buttonText": "Buy Now",
+    "icon": "resume-icon.png"
+  },
+  {
+    "id": 4,
+    "name": "Automation Toolkit",
+    "category": "tool",
+    "price": 79,
+    "billing": "monthly",
+    "badge": "Popular",
+    "features": ["50+ automations", "API access", "Custom workflows"],
+    "buttonText": "Buy Now",
+    "icon": "resume-icon.png"
+  },
+  {
+    "id": 5,
+    "name": "Resume Builder Pro",
+    "category": "tool",
+    "price": 15,
+    "billing": "one-time",
+    "badge": "New",
+    "features": ["100+ templates", "ATS optimization", "Export to PDF"],
+    "buttonText": "Buy Now",
+    "icon": "resume-icon.png"
+  },
+  {
+    "id": 6,
+    "name": "Social Media Content Kit",
+    "category": "tool",
+    "price": 39,
+    "billing": "monthly",
+    "badge": "Best Seller",
+    "features": ["5000+ assets", "Scheduler included", "Analytics dashboard"],
+    "buttonText": "Buy Now",
+    "icon": "resume-icon.png"
+  }
+]

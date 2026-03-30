@@ -5,18 +5,20 @@ import ReadyWorkflow from './ReadyWorkflow/ReadyWorkflow';
 import Footer from './Footer/Footer';
 import PremiumDigitalTools from './PremiumDigitalTools/PremiumDigitalTools';
 import GetStartedInSteps from './GetStartedInSteps/GetStartedInSteps';
+import SimpleTransparentPricing from './SimpleTransparentPricing/SimpleTransparentPricing';
 
 const Home = () => {
   return (
-    <header>
+    <>
       <Nav />
       <HeroSection />
       <UsersCounts />
       <PremiumDigitalTools />
       <GetStartedInSteps />
+      <SimpleTransparentPricing />
       <ReadyWorkflow />
       <Footer />
-    </header>
+    </>
   );
 };
 

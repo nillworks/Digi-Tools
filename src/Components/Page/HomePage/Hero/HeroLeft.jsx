@@ -1,16 +1,27 @@
 import { Play } from 'lucide-react';
+import icons from '../../../../../public/assets/Group 5.png';
 
 const HeroLeft = () => {
   return (
     <div className="md:basis-[50%] space-y-4 px-3">
       {/* Left Context */}
       <div>
-        {/* Ai Powered Tools */}
-        <div></div>
-
         {/* Hero Left details */}
         <div className="space-y-4">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
+          <div
+            className="bg-[#E1E7FF] max-w-max px-4 
+          items-center gap-2 py-1 rounded-full flex "
+          >
+            <img src={icons} alt="icons" />
+            <h2
+              className="bg-gradient-to-r from-[#4F39F6] to-[#9514FA] 
+             bg-clip-text text-transparent inline-block "
+            >
+              New: AI-Powered Tools Available
+            </h2>
+          </div>
+
+          <h1 className="text-3xl text-hadingColor sm:text-4xl lg:text-5xl font-bold">
             Supercharge Your <br /> Digital Workflow
           </h1>
           <p>

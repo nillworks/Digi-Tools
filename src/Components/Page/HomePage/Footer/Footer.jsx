@@ -7,8 +7,8 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="bg-[#101727] text-white py-32 px-3 space-y-4">
-      <div className="containers grid items-center justify-center grid-cols-1 gap-8">
+    <footer className="bg-[#101727] text-white pt-22 px-3 space-y-4">
+      <div className="containers grid items-center justify-center grid-cols-1 gap-8 md:flex md:items-center md:justify-between pb-10">
         {/* left Footer */}
         <div className="space-y-2">
           <h2 className="text-3xl font-semibold">DigiTools</h2>
@@ -23,7 +23,7 @@ const Footer = () => {
           {/* Fast list */}
           <div className="space-y-4">
             <h2 className="text-lg font-medium">Product</h2>
-            <ul className="textChange space-y-2">
+            <ul className="text-[#FAFAFA]/30 space-y-2">
               <li>
                 <a href="#">Features</a>
               </li>
@@ -42,7 +42,7 @@ const Footer = () => {
           {/* Center List */}
           <div className="space-y-4">
             <h2 className="text-lg font-medium">Company</h2>
-            <ul className="textChange space-y-2">
+            <ul className="text-[#FAFAFA]/30 space-y-2">
               <li>
                 <a href="#">About</a>
               </li>
@@ -61,7 +61,7 @@ const Footer = () => {
           {/* Right List */}
           <div className="space-y-4">
             <h2 className="text-lg font-medium">Resources</h2>
-            <ul className="textChange space-y-2">
+            <ul className="text-[#FAFAFA]/30 space-y-2">
               <li>
                 <a href="#">Documentation</a>
               </li>
@@ -83,13 +83,15 @@ const Footer = () => {
           <h2 className="text-lg font-medium">Social Links</h2>
 
           <div className="flex gap-4">
-            <div className="bg-white max-w-max text-black p-3 rounded-full">
+            <div className="bg-white w-10 h-10 flex items-center justify-center rounded-full text-black">
               <FontAwesomeIcon icon={faInstagram} />
             </div>
-            <div className="bg-white max-w-max text-black p-3 rounded-full">
+
+            <div className="bg-white w-10 h-10 flex items-center justify-center rounded-full text-black">
               <FontAwesomeIcon icon={faFacebookF} />
             </div>
-            <div className="bg-white max-w-max text-black p-3 rounded-full">
+
+            <div className="bg-white w-10 h-10 flex items-center justify-center rounded-full text-black">
               <FontAwesomeIcon icon={faTwitter} />
             </div>
           </div>
@@ -97,13 +99,15 @@ const Footer = () => {
       </div>
 
       {/* last Content */}
-      <div className="containers flex flex-col gap-4 pt-4 items-center justify-between sm:flex-row">
-        <small>© 2026 Digitools. All rights reserved.</small>
+      <div className="containers border-t border-[#FAFAFA]/30 flex flex-col gap-4 pt-4 items-center justify-between sm:flex-row">
+        <small className="text-[#FAFAFA]/30">
+          © 2026 Digitools. All rights reserved.
+        </small>
 
         <ul className="flex gap-4 items-center justify-between">
-          <p>Privacy Policy</p>
-          <p>Terms of Service</p>
-          <p>Cookies</p>
+          <p className="text-[#FAFAFA]/30">Privacy Policy</p>
+          <p className="text-[#FAFAFA]/30">Terms of Service</p>
+          <p className="text-[#FAFAFA]/30">Cookies</p>
         </ul>
       </div>
     </footer>

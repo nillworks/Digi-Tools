@@ -6,7 +6,7 @@ const GetStartedInSteps = () => {
       <div className="containers space-y-5">
         {/* Title Subtitle */}
         <div className="text-center space-y-2">
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold">
+          <h2 className="text-2xl sm:text-4xl lg:text-4xl text-hadingColor font-extrabold">
             Get Started in 3 Steps
           </h2>
           <p>Start using premium digital tools in minutes, not hours.</p>
@@ -17,7 +17,7 @@ const GetStartedInSteps = () => {
           {/* item 1 */}
           <div
             className="border relative bg-white
-          transition duration-300 hover:-translate-y-1 cursor-pointer  border-[#dddd] rounded-lg flex flex-col items-center justify-center text-center gap-3  py-4"
+          transition duration-300 hover:-translate-y-1 cursor-pointer  border-[#dddd] rounded-lg flex flex-col items-center justify-center text-center gap-3  py-4 px-2"
           >
             <div className="bg-[#f3e8fe] p-3 rou rounded-full">
               <img src={UserImages} alt="icons" />
@@ -42,7 +42,7 @@ const GetStartedInSteps = () => {
           {/* item 2 */}
           <div
             className="border relative bg-white
-          transition duration-300 hover:-translate-y-1 cursor-pointer border-[#dddd] rounded-lg flex flex-col items-center justify-center text-center gap-3  py-4"
+          transition duration-300 hover:-translate-y-1 cursor-pointer border-[#dddd] rounded-lg flex flex-col items-center justify-center text-center gap-3  py-4 px-2"
           >
             <div className="bg-[#f3e8fe] p-3 rou rounded-full">
               <img src={UserImages} alt="icons" />
@@ -67,7 +67,7 @@ const GetStartedInSteps = () => {
           {/* item 3 */}
           <div
             className="border relative bg-white
-          transition duration-300 hover:-translate-y-1 cursor-pointer border-[#dddd] rounded-lg flex flex-col items-center justify-center text-center gap-3  py-4"
+          transition duration-300 hover:-translate-y-1 cursor-pointer border-[#dddd] rounded-lg flex flex-col items-center justify-center text-center gap-3  py-4 px-2"
           >
             <div className="bg-[#f3e8fe] p-3 rou rounded-full">
               <img src={UserImages} alt="icons" />
