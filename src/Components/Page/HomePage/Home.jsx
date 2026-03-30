@@ -4,6 +4,7 @@ import Nav from './NavigationMenu/Nav';
 import ReadyWorkflow from './ReadyWorkflow/ReadyWorkflow';
 import Footer from './Footer/Footer';
 import PremiumDigitalTools from './PremiumDigitalTools/PremiumDigitalTools';
+import GetStartedInSteps from './GetStartedInSteps/GetStartedInSteps';
 
 const Home = () => {
   return (
@@ -12,6 +13,7 @@ const Home = () => {
       <HeroSection />
       <UsersCounts />
       <PremiumDigitalTools />
+      <GetStartedInSteps />
       <ReadyWorkflow />
       <Footer />
     </header>
