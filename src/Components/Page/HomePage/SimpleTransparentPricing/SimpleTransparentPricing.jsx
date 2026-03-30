@@ -1,6 +1,20 @@
 import SimpleCards from './SimpleCards';
+import { useEffect, useState } from 'react';
 
 const SimpleTransparentPricing = () => {
+  const [data, setData] = useState([]);
+
+  // Data Fetch
+  useEffect(() => {
+    const fetchData = async () => {
+      const res = await fetch('/SimpleTransparentData.json');
+      const json = await res.json();
+      setData(json);
+    };
+
+    fetchData();
+  }, []);
+
   return (
     <section className="containers py-10 md:py-20 space-y-10">
       {/* Title Subtitle */}
@@ -14,8 +28,10 @@ const SimpleTransparentPricing = () => {
       </div>
 
       {/* Card Start trial */}
-      <div className="grid items-center justify-center grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <SimpleCards />
+      <div className="grid items-center px-3 justify-center grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-3">
+        {data.map(item => (
+          <SimpleCards key={item.id} CardData={item} />
+        ))}
       </div>
     </section>
   );
