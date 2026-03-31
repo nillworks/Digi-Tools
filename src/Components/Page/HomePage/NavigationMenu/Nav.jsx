@@ -1,5 +1,4 @@
 import { ShoppingCart } from 'lucide-react';
-import SimpleTransparentPricing from './../SimpleTransparentPricing/SimpleTransparentPricing';
 
 const navItems = [
   {
@@ -55,7 +54,7 @@ const Nav = ({ addToCardLengthCountData }) => {
   ));
 
   return (
-    <nav className="containers flex items-center justify-between py-5 px-3 border-b border-[#ddd]">
+    <nav className="containers fixed top-0 left-0 w-full z-50 bg-gray-100/30 backdrop-blur-sm flex items-center justify-between py-5 px-3 border-b border-[#ddd] shadow-sm">
       {/* Logo image */}
       <div>
         <h2 className="textGradientColorApply text-3xl font-semibold">

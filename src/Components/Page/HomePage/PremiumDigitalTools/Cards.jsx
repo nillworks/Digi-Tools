@@ -1,6 +1,4 @@
-// import writingImages from '../../../../../public/assets/products/writing_2327400 1.png';
-
-const Cards = ({ CardData }) => {
+const Cards = ({ CardData, handleRemoveCart }) => {
   return (
     <div>
       {/* item 1 */}
@@ -22,7 +20,10 @@ const Cards = ({ CardData }) => {
 
           {/* Remove Button */}
           <div>
-            <button className="text-error font-semibold cursor-pointer">
+            <button
+              onClick={() => handleRemoveCart(CardData.id, CardData?.name)}
+              className="text-error font-semibold cursor-pointer"
+            >
               {' '}
               Remove{' '}
             </button>

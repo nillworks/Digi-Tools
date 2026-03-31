@@ -7,6 +7,7 @@ import PremiumDigitalTools from './PremiumDigitalTools/PremiumDigitalTools';
 import GetStartedInSteps from './GetStartedInSteps/GetStartedInSteps';
 import SimpleTransparentPricing from './SimpleTransparentPricing/SimpleTransparentPricing';
 import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 
 const Home = () => {
   const [data, setData] = useState([]);
@@ -31,11 +32,32 @@ const Home = () => {
 
   // Buy Now Button Click handle function
   const handleBuyNow = data => {
+    // check if already added
+    const exists = addToCard.some(item => item.id === data.id);
+
+    if (exists) {
+      toast.error(`${data.name} already added to cart!`);
+      return;
+    }
+
     setAddToCard(prev => [...prev, data]);
     setActiveCard(data.id);
+    toast.success(`${data.name} added to cart!`);
   };
 
-  console.log(addToCard);
+  // Your Cart Remove Functionality
+  const handleRemoveCart = (id, title) => {
+    const removedItem = addToCard.filter(item => item.id !== id);
+    setAddToCard(removedItem);
+    toast.warning(`${title} removed from cart`);
+  };
+
+  // Proceed to Checkout Functionality
+  const handleProceedToCheckout = () => {
+    setAddToCard([]);
+    setActiveCard(null);
+    toast.success('Checkout completed successfully!');
+  };
 
   return (
     <>
@@ -47,6 +69,9 @@ const Home = () => {
         onHandleClick={handleBuyNow}
         handleChangeButtonStyle={isAdded}
         activeCardStoreData={addToCard}
+        activeId={activeCard}
+        handleRemoveCart={handleRemoveCart}
+        handleProceedToCheckout={handleProceedToCheckout}
       />
       <GetStartedInSteps />
       <SimpleTransparentPricing />

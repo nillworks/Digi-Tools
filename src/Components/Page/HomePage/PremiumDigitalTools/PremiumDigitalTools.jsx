@@ -8,13 +8,18 @@ const PremiumDigitalTools = ({
   onHandleClick,
   handleChangeButtonStyle,
   activeCardStoreData,
+  activeId,
+  handleRemoveCart,
+  handleProceedToCheckout,
 }) => {
+  // Card Details Render data
   const DataMapProducts = cardData.map(item => (
     <Products
       key={item.id}
       cardData={item}
       onHandleClick={onHandleClick}
       handleChangeButtonStyle={handleChangeButtonStyle}
+      activeId={activeId}
     />
   ));
 
@@ -73,7 +78,11 @@ const PremiumDigitalTools = ({
           {page === 'products' && DataMapProducts}
         </div>
         {page === 'cards' && (
-          <DetailsCard activeCardStoreData={activeCardStoreData} />
+          <DetailsCard
+            activeCardStoreData={activeCardStoreData}
+            handleRemoveCart={handleRemoveCart}
+            handleProceedToCheckout={handleProceedToCheckout}
+          />
         )}
       </div>
     </section>

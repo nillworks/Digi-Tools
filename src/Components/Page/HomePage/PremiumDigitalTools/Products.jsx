@@ -1,18 +1,15 @@
 // import writingImages from '../../../../../public/assets/products/writing_2327400 1.png';
 
-import { useState } from 'react';
-
-const Products = ({ cardData, onHandleClick, handleChangeButtonStyle }) => {
+const Products = ({
+  cardData,
+  onHandleClick,
+  handleChangeButtonStyle,
+  activeId,
+}) => {
   const badgeColors = {
     'Best Seller': 'bg-[#FEF3C6] text-[#BB4D00] ',
     Popular: 'bg-purple-100 text-purple-600',
     New: 'bg-green-100 text-green-600',
-  };
-
-  const [activeId, setActiveId] = useState(null);
-
-  const handleClick = id => {
-    setActiveId(id);
   };
 
   return (
@@ -74,9 +71,9 @@ const Products = ({ cardData, onHandleClick, handleChangeButtonStyle }) => {
             <button
               onClick={() => {
                 onHandleClick(cardData);
-                handleClick(cardData.id);
+                // handleClick(cardData.id);
               }}
-              className={`px-4 py-2 rounded-full w-full ${
+              className={`px-4 py-2 rounded-full w-full cursor-pointer ${
                 activeId === cardData.id
                   ? 'bg-green-500 text-white'
                   : 'primaryGradient text-white'
@@ -86,7 +83,7 @@ const Products = ({ cardData, onHandleClick, handleChangeButtonStyle }) => {
                 <>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="size-6 inline-block"
+                    className="size-5 inline-block"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"

@@ -1,19 +1,48 @@
-const SimpleCards = ({ CardData }) => {
+const SimpleCards = ({ CardData, index }) => {
+  const isPopular = index === 1;
   return (
-    <div className="card  bg-[#F9FAFC] shadow-sm border border-[#ddd] 2xl:w-92">
+    <div
+      className={`card transition duration-300 hover:-translate-y-2  bg-[#F9FAFC] rounded-2xl shadow-sm border border-[#ddd] 2xl:w-92 ${
+        isPopular
+          ? 'primaryGradient text-white scale-105'
+          : 'bg-[#F9FAFC] border-[#ddd]'
+      }`}
+    >
       <div className="card-body relative">
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-          <span className="badge badge-xs badge-warning">Most Popular</span>
-        </div>
+        {isPopular && (
+          <div className="absolute -top-2 left-1/2 -translate-x-1/2">
+            <span className="bg-[#FEF3C6] text-[#BB4D00] py-1.5 px-3 rounded-full font-medium">
+              Most Popular
+            </span>
+          </div>
+        )}
         <div className="flex flex-col justify-between">
           <h2 className="text-2xl font-bold">{CardData?.title}</h2>
-          <p>{CardData?.subtitle}</p>
+          {isPopular ? (
+            <>
+              <p className="text-white">{CardData?.subtitle}</p>
+            </>
+          ) : (
+            <>
+              <p>{CardData?.subtitle}</p>
+            </>
+          )}
         </div>
 
         <div>
           <span className="text-2xl font-semibold">
             ${CardData?.price}{' '}
-            <span className="text-gray-400 text-xl">/{CardData?.billing}</span>
+            {isPopular ? (
+              <>
+                <span className="text-white text-xl capitalize">
+                  /{CardData?.billing}
+                </span>
+              </>
+            ) : (
+              <span className="text-gray-400 text-xl capitalize">
+                /{CardData?.billing}
+              </span>
+            )}
           </span>
         </div>
 
@@ -39,7 +68,9 @@ const SimpleCards = ({ CardData }) => {
           ))}
         </ul>
         <div className="mt-6">
-          <button className="btn primaryGradient text-white rounded-full btn-block">
+          <button
+            className={`btn rounded-full btn-block ${isPopular ? 'text-primary shadow-none' : 'primaryGradient text-white'}`}
+          >
             {CardData?.buttonText}
           </button>
         </div>

@@ -29,8 +29,8 @@ const SimpleTransparentPricing = () => {
 
       {/* Card Start trial */}
       <div className="grid items-center px-3 justify-center grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-3">
-        {data.map(item => (
-          <SimpleCards key={item.id} CardData={item} />
+        {data.map((item, i) => (
+          <SimpleCards key={item.id} CardData={item} index={i} />
         ))}
       </div>
     </section>

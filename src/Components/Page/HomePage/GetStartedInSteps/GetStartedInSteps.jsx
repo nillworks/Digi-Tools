@@ -60,7 +60,7 @@ const GetStartedInSteps = () => {
             {/* Count Numbers */}
             <div className="absolute top-2 right-5">
               <div className="primaryGradient w-7 h-7 flex flex-col items-center justify-center p-2 text-white  text-2xl rounded-full">
-                1
+                2
               </div>
             </div>
           </div>
@@ -85,7 +85,7 @@ const GetStartedInSteps = () => {
             {/* Count Numbers */}
             <div className="absolute top-2 right-5">
               <div className="primaryGradient w-7 h-7 flex flex-col items-center justify-center p-2 text-white  text-2xl rounded-full">
-                1
+                3
               </div>
             </div>
           </div>
