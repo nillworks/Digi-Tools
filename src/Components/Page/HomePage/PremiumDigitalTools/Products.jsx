@@ -1,104 +1,108 @@
-import writingImages from '../../../../../public/assets/products/writing_2327400 1.png';
+// import writingImages from '../../../../../public/assets/products/writing_2327400 1.png';
 
-const Products = () => {
+import { useState } from 'react';
+
+const Products = ({ cardData, onHandleClick, handleChangeButtonStyle }) => {
+  const badgeColors = {
+    'Best Seller': 'bg-[#FEF3C6] text-[#BB4D00] ',
+    Popular: 'bg-purple-100 text-purple-600',
+    New: 'bg-green-100 text-green-600',
+  };
+
+  const [activeId, setActiveId] = useState(null);
+
+  const handleClick = id => {
+    setActiveId(id);
+  };
+
   return (
     <>
-      <div className="card w-96 bg-base-100 border border-[#dddd] shadow-sm">
-        <div className="card-body relative">
+      <div
+        className="card  bg-base-100 border border-[#dddd] rounded-2xl shadow-sm transition duration-300 hover:-translate-y-1 cursor-pointer
+      2xl:max-w-92"
+      >
+        <div className="card-body relative ">
           <div>
-            <span className="badge badge-xs absolute right-4 top-3 badge-warning">
-              Most Popular
+            <span
+              className={`badge badge-xs absolute right-4 top-3 py-3 px-3 rounded-full  font-medium text-sm ${
+                badgeColors[cardData?.badge]
+              }`}
+            >
+              {cardData?.badge}
             </span>
           </div>
 
           {/* Images */}
-          <div>
-            <img src={writingImages} alt="icons" />
+          <div className="w-12 h-12 border border-[#ddd] rounded-full flex items-center justify-center">
+            <img src={cardData?.icon} alt="icons" />
           </div>
 
           <div className="flex flex-col gap-2">
             <div className="space-y-3">
-              <h2 className="text-3xl font-bold">AI Writing Pro</h2>
-              <p>
-                Generate high-quality content, blogs, and marketing copy in
-                seconds with advanced AI.
-              </p>
+              <h2 className="text-2xl font-bold">{cardData?.name}</h2>
+              <p>{cardData?.description}</p>
             </div>
-            <span className="text-xl">$29/mo</span>
+            <span className="text-xl font-bold">
+              ${cardData?.price}{' '}
+              <span className="text-lg text-gray-400 capitalize">
+                /{cardData?.billing}
+              </span>
+            </span>
           </div>
           <ul className="mt-6 flex flex-col gap-2 text-xs">
-            <li>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="size-4 me-2 inline-block text-success"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              <span>High-resolution image generation</span>
-            </li>
-            <li>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="size-4 me-2 inline-block text-success"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              <span>Customizable style templates</span>
-            </li>
-            <li>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="size-4 me-2 inline-block text-success"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              <span>Batch processing capabilities</span>
-            </li>
-            <li>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="size-4 me-2 inline-block text-success"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              <span>AI-driven image enhancements</span>
-            </li>
+            {cardData?.features.map((item, i) => (
+              <li key={i}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="size-4 me-2 inline-block text-success"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
           </ul>
           <div className="mt-6">
-            <button className="btn primaryGradient text-white rounded-full btn-block">
-              Buy Now
+            <button
+              onClick={() => {
+                onHandleClick(cardData);
+                handleClick(cardData.id);
+              }}
+              className={`px-4 py-2 rounded-full w-full ${
+                activeId === cardData.id
+                  ? 'bg-green-500 text-white'
+                  : 'primaryGradient text-white'
+              }`}
+            >
+              {handleChangeButtonStyle(cardData.id) ? (
+                <>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="size-6 inline-block"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  Added to Cart!
+                </>
+              ) : (
+                cardData.buttonText
+              )}
             </button>
           </div>
         </div>

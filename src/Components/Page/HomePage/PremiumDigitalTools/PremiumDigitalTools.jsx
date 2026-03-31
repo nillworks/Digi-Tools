@@ -1,8 +1,23 @@
 import { useState } from 'react';
 import Cards from './Cards';
 import Products from './Products';
+import DetailsCard from './DetailsCard';
 
-const PremiumDigitalTools = () => {
+const PremiumDigitalTools = ({
+  cardData,
+  onHandleClick,
+  handleChangeButtonStyle,
+  activeCardStoreData,
+}) => {
+  const DataMapProducts = cardData.map(item => (
+    <Products
+      key={item.id}
+      cardData={item}
+      onHandleClick={onHandleClick}
+      handleChangeButtonStyle={handleChangeButtonStyle}
+    />
+  ));
+
   const [page, setPage] = useState('products');
 
   return (
@@ -45,7 +60,7 @@ const PremiumDigitalTools = () => {
                checked:from-[#4F39F6] 
                checked:to-[#9514FA] 
                checked:text-white"
-              aria-label="Cart (0)"
+              aria-label={`Cart (${activeCardStoreData.length})`}
               checked={page === 'cards'}
               onChange={() => setPage('cards')}
             />
@@ -54,8 +69,12 @@ const PremiumDigitalTools = () => {
       </div>
       {/* Card Get Started in 3 steps */}
       <div className="py-10 px-3 flex items-center justify-center">
-        {page === 'products' && <Products />}
-        {page === 'cards' && <Cards />}
+        <div className="grid gap-5 grid-cols-1 items-center md:grid-cols-2 lg:grid-cols-3">
+          {page === 'products' && DataMapProducts}
+        </div>
+        {page === 'cards' && (
+          <DetailsCard activeCardStoreData={activeCardStoreData} />
+        )}
       </div>
     </section>
   );

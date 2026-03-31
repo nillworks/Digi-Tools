@@ -1,4 +1,5 @@
 import { ShoppingCart } from 'lucide-react';
+import SimpleTransparentPricing from './../SimpleTransparentPricing/SimpleTransparentPricing';
 
 const navItems = [
   {
@@ -40,7 +41,7 @@ const navItems = [
   },
 ];
 
-const Nav = () => {
+const Nav = ({ addToCardLengthCountData }) => {
   // Navigation Menu map Render
   const Navigation = navItems.map(item => (
     <li key={item.id} className="group">
@@ -68,7 +69,14 @@ const Nav = () => {
       {/* login Button */}
       <div className="flex gap-4">
         <button className="hidden sm:flex items-center font-semibold cursor-pointer gap-1">
-          <ShoppingCart /> Login
+          <span className="relative">
+            {' '}
+            <span className="absolute -top-5  bg-red-500 w-6 h-6 flex items-center justify-center rounded-full text-white text-sm">
+              {addToCardLengthCountData.length}
+            </span>
+            <ShoppingCart />
+          </span>{' '}
+          Login
         </button>
 
         {/* Get Started Buttons */}
