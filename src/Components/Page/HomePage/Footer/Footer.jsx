@@ -7,7 +7,7 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="bg-[#101727] text-white pt-22 px-3 space-y-4">
+    <footer className="bg-[#101727] text-white pt-22 pb-8 px-3 space-y-4">
       <div className="containers grid items-center justify-center grid-cols-1 gap-8 md:flex md:items-center md:justify-between pb-10">
         {/* left Footer */}
         <div className="space-y-2">
