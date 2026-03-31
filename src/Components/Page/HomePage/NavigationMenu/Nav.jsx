@@ -54,36 +54,38 @@ const Nav = ({ addToCardLengthCountData }) => {
   ));
 
   return (
-    <nav className="containers fixed top-0 left-0 w-full z-50 bg-gray-100/30 backdrop-blur-sm flex items-center justify-between py-5 px-3 border-b border-[#ddd] shadow-sm">
-      {/* Logo image */}
-      <div>
-        <h2 className="textGradientColorApply text-3xl font-semibold">
-          DigiTools
-        </h2>
-      </div>
+    <div className="fixed w-full z-50 top-4 px-4">
+      <nav className="containers w-full z-50 bg-gray-100/30 backdrop-blur-sm flex items-center justify-between py-3 px-3 shadow-sm rounded-full">
+        {/* Logo image */}
+        <div>
+          <h2 className="textGradientColorApply text-3xl font-semibold">
+            DigiTools
+          </h2>
+        </div>
 
-      {/* Navigation Menu  */}
-      <ul className="hidden  gap-4 lg:flex">{Navigation}</ul>
+        {/* Navigation Menu  */}
+        <ul className="hidden  gap-4 lg:flex">{Navigation}</ul>
 
-      {/* login Button */}
-      <div className="flex gap-4">
-        <button className="hidden sm:flex items-center font-semibold cursor-pointer gap-1">
-          <span className="relative">
-            {' '}
-            <span className="absolute -top-5  bg-red-500 w-6 h-6 flex items-center justify-center rounded-full text-white text-sm">
-              {addToCardLengthCountData.length}
-            </span>
-            <ShoppingCart />
-          </span>{' '}
-          Login
-        </button>
+        {/* login Button */}
+        <div className="flex gap-4">
+          <button className="flex items-center font-semibold cursor-pointer gap-1">
+            <span className="relative">
+              {' '}
+              <span className="absolute -top-5  bg-red-500 w-6 h-6 flex items-center justify-center rounded-full text-white text-sm">
+                {addToCardLengthCountData.length}
+              </span>
+              <ShoppingCart />
+            </span>{' '}
+            Cart
+          </button>
 
-        {/* Get Started Buttons */}
-        <button className="primaryGradient py-2 px-4 rounded-full text-white text-lg capitalize cursor-pointer font-semibold">
-          Get Started
-        </button>
-      </div>
-    </nav>
+          {/* Get Started Buttons */}
+          <button className="hidden sm:block primaryGradient py-2 px-4 rounded-full text-white text-lg capitalize cursor-pointer font-semibold">
+            Get Started
+          </button>
+        </div>
+      </nav>
+    </div>
   );
 };
 

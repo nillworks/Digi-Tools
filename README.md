@@ -1,16 +1,126 @@
-# React + Vite
+# DigiTools – Premium Digital Tools Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fully responsive, modern digital tools marketplace built from **Figma design
+to production using React**. This project demonstrates strong frontend
+fundamentals, dynamic UI behavior, and clean component architecture.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Added Features
 
-## React Compiler
+- Pixel-perfect implementation from Figma (no copy-paste)
+- Built with React (component-based architecture)
+- Fully responsive (mobile, tablet, desktop)
+- Modern UI with glassmorphism navbar & gradient styles
+- Dynamic Product & Cart system
+- Toast notifications (React Toastify)
+- Tab switching (Products / Cart)
+- Dynamic Pricing Cards
+- Clean and scalable code structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Core Functionalities
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Product Interaction
+
+- Click on a product:
+  - Matches product using **dynamic ID**
+  - Updates:
+    - Card button text
+    - Background color
+    - Shows selected icon section
+  - Sends data to Cart
+  - Updates Cart length (shown in Navbar)
+  - Displays `toast.success`
+
+### ⚠️ Double Click Warning
+
+- Clicking the same button twice:
+  - Shows **warning toast dynamically**
+  - Prevents duplicate action
+
+### 🧾 Cart System
+
+- Dynamic product add
+- Cart count updates in real-time
+- Data passed between components via state
+
+---
+
+## 💡 Dynamic Pricing Section
+
+- Fully rendered using dynamic data (`map`)
+- Special styling applied to **2nd card (Most Popular)** using index logic
+
+### Example Logic:
+
+```js
+const isPopular = index === 1;
+```
+
+---
+
+- 🧱 Structured Layout
+  - Navbar (Glass UI + Cart Count)
+  - Hero Section
+  - Stats Section
+  - Products Section
+  - Cart Section
+  - Pricing Section
+  - Footer
+
+- ♻️ Reusable Components
+  - SimpleCards
+  - Product Cards
+
+---
+
+## ⚙️ Tech Stack
+
+- React
+- Tailwind CSS
+- JavaScript (ES6+)
+- React Toastify
+
+---
+
+## 📱 Responsive Design
+
+Tested on:
+
+- iPhone XR
+- iPhone 12 Pro
+- iPhone 14 Pro Max
+- iPad Mini
+- iPad Air
+- iPad Pro
+
+---
+
+## 📌 Key Learning
+
+- State Management (Lifting State)
+- Dynamic Rendering using `.map()`
+- Conditional UI Logic
+- Component-Based Architecture
+- Reusable Components Strategy
+- Clean Responsive Layout
+
+---
+
+## 🧑‍💻 Future Improvements
+
+- Add React Router
+- Backend Integration (API)
+- Authentication System
+- Payment Integration
+- Dashboard System
+
+---
+
+## 📸 Preview
+
+<p align="center">
+  <img src="Preview/website_preview.png" alt="Project Preview" width="100%">
+</p>

@@ -7,10 +7,10 @@ const HeroLeft = () => {
       {/* Left Context */}
       <div>
         {/* Hero Left details */}
-        <div className="space-y-4">
+        <div className="space-y-4 text-center py-5 sm:text-left">
           <div
             className="bg-[#E1E7FF] max-w-max px-4 
-          items-center gap-2 py-1 rounded-full flex "
+          items-center gap-2 py-1 rounded-full flex mx-auto sm:mx-0"
           >
             <img src={icons} alt="icons" />
             <h2
